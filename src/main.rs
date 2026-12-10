@@ -6,6 +6,7 @@ use mdbook_preprocessor::{errors::Error, Preprocessor};
 use semver::{Version, VersionReq};
 
 #[derive(clap::Parser)]
+#[clap(version = concat!(env!("CARGO_PKG_VERSION"), env!("GIT_INFO")))]
 pub struct Args {
     #[clap(subcommand)]
     command: Option<Command>,
