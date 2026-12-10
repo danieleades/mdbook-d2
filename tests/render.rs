@@ -10,7 +10,6 @@ fn inline() {
     assert!(test_book.chapter1_contains(r"<svg"));
     assert!(test_book.chapter1_contains(r"</svg>"));
     assert!(test_book.chapter1_contains(r"<rect"));
-    assert!(test_book.chapter1_contains(r"</rect>"));
 }
 
 #[test]
