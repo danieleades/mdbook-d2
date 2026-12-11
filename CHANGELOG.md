@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [0.3.11](https://github.com/danieleades/mdbook-d2/compare/v0.3.10...v0.3.11) - 2026-12-11
+
+### Added
+
+- add --version flag ([#217](https://github.com/danieleades/mdbook-d2/pull/217))
+
+### Other
+
+- *(deps)* bump the patch-updates group across 1 directory with 4 updates ([#222](https://github.com/danieleades/mdbook-d2/pull/222))
+- don't depend on how D2 closes rect elements ([#220](https://github.com/danieleades/mdbook-d2/pull/220))
+- reinstate windows test job ([#215](https://github.com/danieleades/mdbook-d2/pull/215))
+- standardise on actions-rust-lang/setup-rust-toolchain ([#213](https://github.com/danieleades/mdbook-d2/pull/213))
+
 ## [0.3.10](https://github.com/danieleades/mdbook-d2/compare/v0.3.9...v0.3.10) - 2026-11-05
 
 ### Fixed
