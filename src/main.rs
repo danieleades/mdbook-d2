@@ -6,6 +6,7 @@ use mdbook_preprocessor::{errors::Error, Preprocessor};
 use semver::{Version, VersionReq};
 
 #[derive(clap::Parser)]
+#[clap(version)]
 pub struct Args {
     #[clap(subcommand)]
     command: Option<Command>,
