@@ -106,3 +106,43 @@ fn empty_diagram_is_an_error(book: &str) {
         "unexpected error: {msg}"
     );
 }
+
+#[test]
+fn prelude_is_prepended() {
+    let test_book = TestBook::new("prelude").expect("couldn't create book");
+
+    assert!(test_book.chapter1_contains("#123456"));
+}
+
+#[test]
+fn prelude_can_be_overridden() {
+    let test_book = TestBook::new("prelude").expect("couldn't create book");
+
+    assert!(test_book.chapter1_contains("#654321"));
+}
+
+#[test]
+fn prelude_does_not_shift_error_locations() {
+    let Err(err) = TestBook::new("prelude-broken") else {
+        panic!("build should fail when a d2 diagram is invalid and fail-on-error is set");
+    };
+
+    let msg = format!("{err:#}");
+    assert!(
+        msg.contains("-:1:4: maps must be terminated with }"),
+        "unexpected error: {msg}"
+    );
+}
+
+#[test]
+fn missing_prelude_is_an_error() {
+    let Err(err) = TestBook::new("prelude-missing") else {
+        panic!("build should fail when the prelude can't be read");
+    };
+
+    let msg = format!("{err:#}");
+    assert!(
+        msg.contains("failed to read D2 prelude 'missing.d2'"),
+        "unexpected error: {msg}"
+    );
+}

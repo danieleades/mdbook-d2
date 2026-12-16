@@ -57,6 +57,12 @@ pub struct Config {
 
     pub theme_id: Option<String>,
     pub dark_theme_id: Option<String>,
+
+    /// Path to a D2 file prepended to every diagram, relative to the book root
+    ///
+    /// Diagrams can override anything it declares, since later declarations
+    /// take precedence in D2.
+    pub prelude: Option<PathBuf>,
 }
 
 impl Default for Config {
@@ -70,6 +76,7 @@ impl Default for Config {
             fonts: None,
             theme_id: None,
             dark_theme_id: None,
+            prelude: None,
         }
     }
 }
@@ -111,6 +118,7 @@ output-dir = "d2-img"
         fonts: None,
         theme_id: None,
         dark_theme_id:None,
+        prelude: None,
     }
         ; "custom"
     )]
@@ -123,6 +131,16 @@ fail-on-error = true
         ..Config::default()
     }
         ; "fail-on-error"
+    )]
+    #[test_case(
+        r#"
+prelude = "d2/prelude.d2"
+"#
+    => Config {
+        prelude: Some(PathBuf::from("d2/prelude.d2")),
+        ..Config::default()
+    }
+        ; "prelude"
     )]
     fn parse(input: &str) -> Config {
         toml::from_str(input).unwrap()

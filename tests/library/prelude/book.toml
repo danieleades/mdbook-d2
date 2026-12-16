@@ -1,0 +1,9 @@
+[book]
+title = "Test Book"
+
+[preprocessor.d2]
+inline = true
+fail-on-error = true
+prelude = "prelude.d2"
+
+[output.html]

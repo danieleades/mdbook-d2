@@ -65,7 +65,48 @@ fail-on-error = false
 # This is ignored if 'inline' is 'true'.
 # optional. default is "d2".
 output-dir = "d2"
+
+# path to a D2 file prepended to every diagram, relative to the book root.
+# see 'Prelude' below.
+# optional. no prelude by default.
+prelude = "prelude.d2"
 ```
+
+### Prelude
+
+D2 source shared by every diagram in the book, such as
+[`d2-config`](https://d2lang.com/tour/vars), variables or classes, can
+be kept in a prelude file instead of repeating it in each diagram:
+
+```d2
+vars: {
+  d2-config: {
+    pad: 0
+    theme-overrides: {
+      N7: transparent
+    }
+  }
+}
+
+classes: {
+  important: {
+    style.fill: "#f5c242"
+  }
+}
+```
+
+The prelude is prepended to each diagram before compiling it, so a diagram can
+override anything the prelude declares, since later declarations take precedence
+in D2. Line numbers in D2 errors refer to the diagram, or to the prelude file
+when the error is in the prelude.
+
+Options that are passed to D2 as command line flags, such as `theme-id` and
+`dark-theme-id`, take precedence over the same settings in `d2-config`, both in
+the prelude and in individual diagrams.
+
+`mdbook serve` only rebuilds the book when the prelude changes if it is in the
+`src` directory, or in one of the directories listed in
+[`build.extra-watch-dirs`](https://rust-lang.github.io/mdBook/format/configuration/general.html#build-options).
 
 ### Code Blocks
 

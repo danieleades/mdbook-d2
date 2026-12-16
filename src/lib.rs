@@ -58,7 +58,7 @@ impl Preprocessor for D2 {
     }
 
     fn run(&self, ctx: &PreprocessorContext, mut book: Book) -> Result<Book, Error> {
-        let backend = Backend::from_context(ctx);
+        let backend = Backend::from_context(ctx)?;
 
         // Collect every render failure rather than bailing on the first, so a
         // single build reports all broken diagrams at once.
